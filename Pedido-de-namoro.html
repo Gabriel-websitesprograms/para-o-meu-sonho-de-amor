@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#160b12">
+    <meta name="description" content="Uma carta e uma pergunta feitas com todo o carinho para Letícia.">
+    <title>Um pedido especial para você</title>
+    <link rel="stylesheet" href="assets/css/progresso-site.css">
+    <script src="assets/js/progresso-site.js" defer></script>
+    <style>
+        :root {
+            color-scheme: light;
+            --rose: #bd4968;
+            --rose-dark: #84354f;
+            --rose-light: #f7dce3;
+            --petal: #fff8f6;
+            --ink: #4a3038;
+            --muted: #866a72;
+            --gold: #c69b61;
+            --paper: #fffdf9;
+            --shadow: 0 24px 70px rgb(102 49 67 / 15%);
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 9% 12%, rgb(255 255 255 / 90%), transparent 29rem),
+                radial-gradient(ellipse at 92% 38%, rgb(244 200 209 / 56%), transparent 34rem),
+                linear-gradient(155deg, #fff5f4 0%, #fae9ed 48%, #fff8f0 100%);
+            color: var(--ink);
+        }
+
+        body::before {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgb(189 73 104 / 16%) 1px, transparent 1.5px),
+                radial-gradient(circle, rgb(198 155 97 / 16%) 1px, transparent 1.5px);
+            background-position: 0 0, 15px 19px;
+            background-size: 32px 32px, 42px 42px;
+            content: "";
+            mask-image: linear-gradient(to bottom, #000, transparent 75%);
+            pointer-events: none;
+        }
+
+        .petal-field {
+            position: fixed;
+            z-index: 0;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-petal {
+            position: absolute;
+            top: -3rem;
+            left: var(--left);
+            color: var(--color);
+            font-size: var(--size);
+            opacity: 0;
+            animation: petal-drift var(--duration) var(--delay) linear infinite;
+            filter: drop-shadow(0 3px 4px rgb(146 67 92 / 12%));
+        }
+
+        @keyframes petal-drift {
+            0% { opacity: 0; transform: translate3d(0, -5vh, 0) rotate(0); }
+            12% { opacity: .7; }
+            82% { opacity: .55; }
+            100% { opacity: 0; transform: translate3d(var(--sway), 110vh, 0) rotate(360deg); }
+        }
+
+        .site-header,
+        main,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-header {
+            display: flex;
+            width: min(100% - 2.5rem, 1120px);
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 auto;
+            padding: 1.2rem 4rem 1.2rem 0;
+        }
+
+        .monogram {
+            display: grid;
+            width: 3.25rem;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid rgb(189 73 104 / 25%);
+            border-radius: 50%;
+            background: rgb(255 253 249 / 75%);
+            color: var(--rose-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            box-shadow: 0 5px 16px rgb(102 49 67 / 8%);
+        }
+
+        .header-note {
+            margin: 0;
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .95rem;
+            font-style: italic;
+        }
+
+        .hero {
+            display: grid;
+            min-height: min(780px, calc(100svh - 5.5rem));
+            place-items: center;
+            padding: 2rem 1.25rem 5.5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            position: relative;
+            width: min(100%, 790px);
+            padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 7vw, 5rem);
+            border: 1px solid rgb(189 73 104 / 16%);
+            border-radius: 44% 44% 34px 34px / 18% 18% 34px 34px;
+            background:
+                radial-gradient(ellipse at 50% 0, rgb(255 255 255 / 96%), transparent 70%),
+                rgb(255 250 248 / 76%);
+            box-shadow: var(--shadow);
+            isolation: isolate;
+            animation: hero-arrive 1.1s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .hero-content::before {
+            position: absolute;
+            z-index: -1;
+            inset: 13px;
+            border: 1px solid rgb(198 155 97 / 33%);
+            border-radius: inherit;
+            content: "";
+            pointer-events: none;
+        }
+
+        @keyframes hero-arrive {
+            from { opacity: 0; transform: translateY(28px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .flower-corner {
+            position: absolute;
+            z-index: -1;
+            font-size: clamp(2.8rem, 8vw, 5.4rem);
+            line-height: 1;
+            filter: drop-shadow(0 8px 12px rgb(122 57 77 / 18%));
+            animation: flower-sway 5s ease-in-out infinite;
+        }
+
+        .flower-corner--left {
+            top: 10%;
+            left: -5%;
+            transform: rotate(-18deg);
+        }
+
+        .flower-corner--right {
+            right: -5%;
+            bottom: 12%;
+            animation-delay: -2.5s;
+            transform: rotate(15deg);
+        }
+
+        @keyframes flower-sway {
+            0%, 100% { translate: 0 0; rotate: -4deg; }
+            50% { translate: 0 -8px; rotate: 5deg; }
+        }
+
+        .eyebrow {
+            margin: 0 0 1.15rem;
+            color: var(--rose);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .hero h1 {
+            margin: 0;
+            color: var(--rose-dark);
+            font-size: clamp(3rem, 10vw, 6.6rem);
+            font-weight: 500;
+            letter-spacing: -.055em;
+            line-height: .98;
+            text-wrap: balance;
+        }
+
+        .hero h1 span {
+            display: block;
+            margin-top: .16em;
+            color: var(--rose);
+            font-size: .65em;
+            font-style: italic;
+            letter-spacing: -.03em;
+        }
+
+        .heart-seal {
+            display: grid;
+            width: 4.5rem;
+            aspect-ratio: 1;
+            place-items: center;
+            margin: 1.8rem auto 1.1rem;
+            border: 1px solid rgb(198 155 97 / 52%);
+            border-radius: 50%;
+            background: rgb(255 253 249 / 88%);
+            color: var(--rose);
+            font-size: 1.7rem;
+            animation: heartbeat 1.7s ease-in-out infinite;
+            box-shadow: 0 7px 22px rgb(145 59 83 / 12%);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            12% { transform: scale(1.12); }
+            24% { transform: scale(1); }
+            36% { transform: scale(1.08); }
+        }
+
+        .hero-intro {
+            max-width: 34rem;
+            margin: 0 auto;
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.05rem, 2.7vw, 1.3rem);
+            line-height: 1.8;
+            text-wrap: pretty;
+        }
+
+        .scroll-cue {
+            display: grid;
+            justify-items: center;
+            gap: .45rem;
+            margin-top: 2.15rem;
+            color: var(--rose-dark);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .scroll-cue span:last-child {
+            font-size: 1.3rem;
+            animation: cue-bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes cue-bounce {
+            50% { transform: translateY(6px); }
+        }
+
+        .letter-section {
+            width: min(100% - 2rem, 900px);
+            margin: 0 auto;
+            padding: 0 0 6rem;
+        }
+
+        .letter-paper {
+            position: relative;
+            padding: clamp(2rem, 7vw, 5rem);
+            border: 1px solid rgb(198 155 97 / 35%);
+            border-radius: 5px 5px 30px 5px;
+            background:
+                linear-gradient(90deg, rgb(198 155 97 / 4%), transparent 8%, transparent 92%, rgb(198 155 97 / 4%)),
+                var(--paper);
+            box-shadow: 0 24px 65px rgb(93 55 65 / 13%);
+        }
+
+        .letter-paper::before {
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgb(198 155 97 / 24%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .letter-heading {
+            position: relative;
+            margin: 0 0 2.5rem;
+            color: var(--rose-dark);
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 500;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .letter-heading::after {
+            display: block;
+            width: 5rem;
+            height: 1px;
+            margin: 1rem auto 0;
+            background: var(--gold);
+            content: "";
+        }
+
+        .love-letter {
+            position: relative;
+            max-width: 42rem;
+            margin: 0 auto;
+            color: #57434a;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1rem, 2vw, 1.12rem);
+            line-height: 1.95;
+        }
+
+        .love-letter p {
+            margin: 0 0 1.45rem;
+            text-wrap: pretty;
+        }
+
+        .love-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .love-letter strong {
+            color: var(--rose-dark);
+        }
+
+        .couple-stamp {
+            display: block;
+            width: max-content;
+            margin: 2rem auto;
+            padding: .5rem 1rem;
+            border: 1px solid rgb(198 155 97 / 45%);
+            border-radius: 999px;
+            color: var(--rose-dark);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            transform: rotate(-4deg);
+        }
+
+        .question-card {
+            position: relative;
+            width: min(100% - 2rem, 790px);
+            margin: 0 auto 6rem;
+            padding: clamp(2rem, 7vw, 4.4rem) 1.25rem;
+            overflow: hidden;
+            border: 1px solid rgb(189 73 104 / 22%);
+            border-radius: 30px;
+            background:
+                radial-gradient(ellipse at 50% 0, rgb(255 255 255 / 92%), transparent 70%),
+                linear-gradient(135deg, #fffaf7, #f8e4e9);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .question-card::before,
+        .question-card::after {
+            position: absolute;
+            color: rgb(189 73 104 / 10%);
+            content: "♥";
+            font-size: clamp(4rem, 12vw, 8rem);
+            pointer-events: none;
+        }
+
+        .question-card::before {
+            top: -.35em;
+            left: -.1em;
+            transform: rotate(-20deg);
+        }
+
+        .question-card::after {
+            right: -.1em;
+            bottom: -.45em;
+            transform: rotate(15deg);
+        }
+
+        .question-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-name {
+            margin: .4rem 0;
+            color: var(--rose-dark);
+            font-size: clamp(1.5rem, 4vw, 2.1rem);
+            font-weight: 700;
+        }
+
+        .question-title {
+            margin: .8rem 0 1.8rem;
+            color: var(--ink);
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-weight: 500;
+            line-height: 1.12;
+            text-wrap: balance;
+        }
+
+        .question-button,
+        .letter-button,
+        .close-button,
+        .home-button {
+            min-height: 3.25rem;
+            padding: .9rem 1.7rem;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font: 700 1rem/1.2 "Trebuchet MS", "Segoe UI", sans-serif;
+            cursor: pointer;
+            transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+        }
+
+        .question-button,
+        .letter-button {
+            background: linear-gradient(135deg, #d35d79, #a43e5b);
+            box-shadow: 0 12px 26px rgb(164 62 91 / 27%);
+            color: #fffaf8;
+        }
+
+        .question-button:hover,
+        .letter-button:hover {
+            background: linear-gradient(135deg, #dc6f87, #b44b68);
+            box-shadow: 0 16px 30px rgb(164 62 91 / 34%);
+            transform: translateY(-4px) scale(1.025);
+        }
+
+        #resposta-sim.question-button {
+            display: grid;
+            width: clamp(9rem, 38vw, 11rem);
+            aspect-ratio: 1 / .94;
+            min-height: 0;
+            place-content: center;
+            margin: 1.4rem auto .7rem;
+            padding: 2.6rem 1.8rem 2rem;
+            border: 0;
+            border-radius: 0;
+            background: linear-gradient(145deg, #ed7892, #c8395e 58%, #a52950);
+            clip-path: polygon(50% 100%, 8% 60%, 0 43%, 0 28%, 6% 16%, 16% 9%, 28% 8%, 39% 13%, 50% 27%, 61% 13%, 72% 8%, 84% 9%, 94% 16%, 100% 28%, 100% 43%, 92% 60%);
+            box-shadow: 0 12px 26px rgb(164 62 91 / 27%);
+            font-size: .79rem;
+            line-height: 1.25;
+            text-align: center;
+            text-wrap: balance;
+            animation: proposal-heartbeat 1.7s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: filter .2s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+        }
+
+        #resposta-sim.question-button span {
+            display: block;
+            margin-top: .2rem;
+            font-size: 1rem;
+            transform-origin: center;
+            animation: proposal-heart-symbol 1.7s ease-in-out infinite;
+        }
+
+        #resposta-sim.question-button:hover {
+            background: linear-gradient(145deg, #f38aa0, #d74b6d 58%, #b93459);
+            box-shadow: 0 16px 32px rgb(164 62 91 / 34%);
+            filter: brightness(1.04);
+            animation-play-state: paused;
+        }
+
+        #resposta-sim.question-button:hover span,
+        #resposta-sim.question-button:focus-visible,
+        #resposta-sim.question-button:focus-visible span {
+            animation-play-state: paused;
+        }
+
+        #resposta-sim.question-button:active {
+            animation-play-state: paused;
+            transform: scale(.94);
+        }
+
+        #resposta-sim.question-button:active span { animation-play-state: paused; }
+
+        #resposta-sim.question-button.is-opening {
+            animation: none;
+            filter: brightness(1.12);
+            opacity: .84;
+            transform: scale(1.32) rotate(-5deg);
+        }
+
+        @keyframes proposal-heartbeat {
+            0%, 100% { filter: drop-shadow(0 8px 13px rgb(164 62 91 / 24%)); }
+            14% { filter: drop-shadow(0 12px 22px rgb(164 62 91 / 43%)) brightness(1.1); }
+            28% { filter: drop-shadow(0 7px 12px rgb(164 62 91 / 25%)); }
+            42% { filter: drop-shadow(0 10px 18px rgb(164 62 91 / 37%)) brightness(1.06); }
+        }
+
+        @keyframes proposal-heart-symbol {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.22); }
+            28% { transform: scale(.96); }
+            42% { transform: scale(1.12); }
+        }
+
+        .question-hint {
+            margin: .25rem auto 0;
+            color: var(--rose-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            font-style: italic;
+        }
+
+        .question-button:active,
+        .letter-button:active,
+        .close-button:active,
+        .home-button:active {
+            transform: scale(.97);
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        .response-message {
+            min-height: 1.7em;
+            margin: 1.1rem auto 0;
+            color: var(--rose-dark);
+            font-weight: 700;
+        }
+
+        .acceptance-surprise {
+            width: min(100% - 2rem, 790px);
+            margin: -3rem auto 5rem;
+            padding: clamp(1.5rem, 5vw, 3rem);
+            border: 1px solid rgb(198 155 97 / 42%);
+            border-radius: 28px;
+            background: rgb(255 253 249 / 92%);
+            box-shadow: var(--shadow);
+            text-align: center;
+            animation: surprise-arrive .7s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        @keyframes surprise-arrive {
+            from { opacity: 0; transform: translateY(24px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .acceptance-surprise h2 {
+            margin: 0;
+            color: var(--rose-dark);
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            font-weight: 500;
+            text-wrap: balance;
+        }
+
+        .contract-animation {
+            display: block;
+            width: min(100%, 420px);
+            height: auto;
+            margin: .75rem auto .5rem;
+        }
+
+        .contract-paper {
+            fill: #fffdfb;
+            stroke: #d983a0;
+            stroke-width: 2;
+        }
+
+        .contract-heading {
+            fill: var(--rose-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .contract-copy {
+            fill: var(--muted);
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            font-size: 12px;
+        }
+
+        .contract-line {
+            stroke: #c98a9e;
+            stroke-width: 1.5;
+        }
+
+        .contract-signature-text {
+            fill: var(--rose);
+            font-family: "Segoe Script", "Brush Script MT", cursive;
+            font-size: 36px;
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+        .contract-ink-reveal {
+            transition: none;
+        }
+
+        .contract-pen {
+            opacity: 0;
+        }
+
+        .contract-note {
+            margin: 0;
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+        }
+
+        .music-status {
+            min-height: 1.5em;
+            margin: 1rem 0 .4rem;
+            color: var(--rose-dark);
+            font-size: .9rem;
+        }
+
+        .acceptance-music {
+            display: block;
+            width: min(100%, 360px);
+            margin: .5rem auto 0;
+        }
+
+        .contract-lyrics {
+            margin: 1.5rem auto 0;
+            padding: 1.3rem clamp(.8rem, 3vw, 1.5rem);
+            border: 1px solid rgb(198 155 97 / 38%);
+            border-radius: 18px;
+            background: #fffaf5;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .contract-lyrics h3 {
+            margin: 0 0 1rem;
+            color: var(--rose-dark);
+            font-size: 1.35rem;
+            text-align: center;
+        }
+
+        .contract-lyrics ol {
+            display: grid;
+            gap: .7rem;
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .contract-lyrics li::marker {
+            color: var(--rose);
+            font-weight: 700;
+        }
+
+        .home-button {
+            margin-top: 1.6rem;
+            border-color: rgb(189 73 104 / 35%);
+            background: #fff;
+            color: var(--rose-dark);
+        }
+
+        .home-button:hover {
+            background: var(--rose-light);
+            box-shadow: 0 8px 18px rgb(102 49 67 / 12%);
+            transform: translateY(-3px);
+        }
+
+        .site-footer {
+            padding: 0 1rem 2rem;
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .9rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .site-footer span {
+            display: block;
+            margin-top: .4rem;
+            color: var(--rose);
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            font-size: .72rem;
+            font-style: normal;
+            font-weight: 700;
+            letter-spacing: .2em;
+        }
+
+        .letter-overlay {
+            position: fixed;
+            z-index: 10000;
+            inset: 0;
+            display: grid;
+            overflow: auto;
+            place-items: center;
+            padding: 1rem;
+            background: rgb(63 34 43 / 64%);
+            backdrop-filter: blur(9px);
+            animation: overlay-appear .3s ease both;
+        }
+
+        @keyframes overlay-appear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .letter-dialog {
+            position: relative;
+            width: min(100%, 650px);
+            max-height: min(90vh, 900px);
+            overflow: auto;
+            padding: clamp(1.5rem, 5vw, 3rem);
+            border: 1px solid rgb(198 155 97 / 45%);
+            border-radius: 26px;
+            background:
+                radial-gradient(ellipse at 50% 0, #fff, transparent 65%),
+                var(--paper);
+            box-shadow: 0 30px 90px rgb(24 9 14 / 35%);
+            text-align: center;
+            animation: dialog-arrive .55s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        @keyframes dialog-arrive {
+            from { opacity: 0; transform: translateY(22px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .close-button {
+            position: sticky;
+            z-index: 2;
+            top: 0;
+            float: right;
+            display: grid;
+            width: 2.7rem;
+            min-height: 2.7rem;
+            place-items: center;
+            padding: 0;
+            border-color: rgb(189 73 104 / 18%);
+            background: #fff;
+            color: var(--rose-dark);
+            font-size: 1.25rem;
+        }
+
+        .close-button:hover {
+            background: var(--rose-light);
+            transform: rotate(8deg);
+        }
+
+        .letter-kicker {
+            margin: .7rem 0 1.2rem;
+            color: var(--rose);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .envelope {
+            position: relative;
+            width: min(100%, 310px);
+            height: 205px;
+            margin: 0 auto 1.2rem;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #e99cad, #bd5875);
+            box-shadow: 0 18px 35px rgb(124 55 76 / 23%);
+            perspective: 700px;
+            animation: envelope-float 3s ease-in-out infinite;
+        }
+
+        @keyframes envelope-float {
+            50% { transform: translateY(-8px) rotate(.6deg); }
+        }
+
+        .envelope-paper {
+            position: absolute;
+            right: 8%;
+            bottom: 9%;
+            left: 8%;
+            height: 80%;
+            border-radius: 7px;
+            background: var(--paper);
+            transition: transform .8s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .envelope-paper::before {
+            position: absolute;
+            top: 31%;
+            right: 20%;
+            left: 20%;
+            height: 2px;
+            background: rgb(189 73 104 / 28%);
+            box-shadow: 0 13px 0 rgb(189 73 104 / 22%), 0 26px 0 rgb(189 73 104 / 18%);
+            content: "";
+        }
+
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: inherit;
+            background: linear-gradient(145deg, #d77d92, #b64c6b);
+            clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            z-index: 1;
+            inset: 0 0 auto;
+            height: 58%;
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(145deg, #edb3bf, #ce7189);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform .7s ease, opacity .7s ease;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            z-index: 2;
+            top: 53%;
+            left: 50%;
+            display: grid;
+            width: 3.7rem;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 2px solid #f4d98e;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 25%, #c46c88, #79364e);
+            color: #fff7eb;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgb(49 19 30 / 24%);
+            transform: translate(-50%, -50%);
+            transition: opacity .35s ease, transform .35s ease;
+        }
+
+        .envelope.is-opening .envelope-flap {
+            opacity: .25;
+            transform: rotateX(180deg);
+        }
+
+        .envelope.is-opening .envelope-paper {
+            transform: translateY(-54px) scale(1.04);
+        }
+
+        .envelope.is-opening .envelope-seal {
+            opacity: 0;
+            transform: translate(-50%, -90%) scale(.6);
+        }
+
+        .letter-button {
+            margin: .4rem 0 1rem;
+        }
+
+        .opened-letter {
+            padding: 1.7rem clamp(1rem, 5vw, 2rem);
+            border: 1px solid rgb(198 155 97 / 32%);
+            background:
+                linear-gradient(90deg, rgb(198 155 97 / 4%), transparent 12%, transparent 88%, rgb(198 155 97 / 4%)),
+                #fffefb;
+            color: #57434a;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.9;
+            animation: letter-unfold .75s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .opened-letter > p:not(.letter-kicker) {
+            opacity: 0;
+            animation: letter-line-reveal .55s ease both;
+        }
+
+        .opened-letter > p:nth-of-type(2) { animation-delay: .12s; }
+        .opened-letter > p:nth-of-type(3) { animation-delay: .3s; }
+        .opened-letter > p:nth-of-type(4) { animation-delay: .48s; }
+        .opened-letter > p:nth-of-type(5) { animation-delay: .66s; }
+        .opened-letter > p:nth-of-type(6) { animation-delay: .84s; }
+
+        @keyframes letter-line-reveal {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes letter-unfold {
+            from { opacity: 0; transform: translateY(16px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .opened-letter h2 {
+            margin: 0 0 1.2rem;
+            color: var(--rose-dark);
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            font-weight: 500;
+        }
+
+        .opened-letter p {
+            margin: 0 0 1.25rem;
+            text-wrap: pretty;
+        }
+
+        .opened-letter em {
+            color: var(--rose-dark);
+        }
+
+        .opened-letter-question {
+            margin: 1.7rem 0 1.4rem !important;
+            padding: 1.2rem .8rem;
+            border-block: 1px solid rgb(189 73 104 / 22%);
+            color: var(--rose-dark);
+        }
+
+        .opened-letter-question strong {
+            display: grid;
+            gap: .5rem;
+            font-weight: 500;
+        }
+
+        .opened-letter-question span:first-child {
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            font-size: .92rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+
+        .opened-letter-question span:last-child {
+            font-size: clamp(1.7rem, 6vw, 2.3rem);
+            font-style: italic;
+        }
+
+        .celebration {
+            position: fixed;
+            z-index: 11000;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .celebration-piece {
+            position: absolute;
+            top: 47%;
+            left: 50%;
+            color: var(--piece-color);
+            font-size: var(--piece-size);
+            animation: celebration-burst var(--piece-duration) cubic-bezier(.12,.7,.25,1) both;
+        }
+
+        @keyframes celebration-burst {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0); }
+            12% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--piece-x), var(--piece-y)) rotate(var(--piece-rotation)) scale(.7); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .question-card.is-dismissing {
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(12px) scale(.98);
+            transition: opacity .45s ease, transform .45s ease;
+        }
+
+        @media (max-width: 600px) {
+            .site-header { width: min(100% - 1.5rem, 1120px); padding-right: 3.5rem; }
+            .hero { min-height: 76svh; padding-inline: 1rem; }
+            .hero-content { border-radius: 34% 34% 26px 26px / 12% 12% 26px 26px; }
+            .flower-corner--left { left: -2%; }
+            .flower-corner--right { right: -2%; }
+            .letter-paper::before { inset: 8px; }
+            .question-card { margin-bottom: 4rem; }
+            .acceptance-surprise { margin-top: -1.5rem; }
+            .letter-dialog { max-height: 94vh; padding: 1.15rem; }
+            .envelope { height: 175px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .floating-petal { display: none; }
+            .reveal { opacity: 1; transform: none; }
+            .opened-letter > p:not(.letter-kicker) { animation-delay: 0s; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/pedido-cinematografico.css">
+</head>
+<body>
+    <div class="petal-field" aria-hidden="true">
+        <span class="floating-petal" style="--left: 7%; --color: #d4778e; --size: 1.1rem; --duration: 18s; --delay: -2s; --sway: 42px;">✿</span>
+        <span class="floating-petal" style="--left: 19%; --color: #e7af72; --size: .8rem; --duration: 22s; --delay: -12s; --sway: -35px;">♥</span>
+        <span class="floating-petal" style="--left: 31%; --color: #c65776; --size: 1.35rem; --duration: 20s; --delay: -7s; --sway: 48px;">❀</span>
+        <span class="floating-petal" style="--left: 48%; --color: #d4778e; --size: .9rem; --duration: 24s; --delay: -16s; --sway: -38px;">♥</span>
+        <span class="floating-petal" style="--left: 64%; --color: #e7af72; --size: 1.2rem; --duration: 19s; --delay: -9s; --sway: 32px;">✿</span>
+        <span class="floating-petal" style="--left: 78%; --color: #c65776; --size: .85rem; --duration: 21s; --delay: -4s; --sway: -44px;">♥</span>
+        <span class="floating-petal" style="--left: 93%; --color: #d4778e; --size: 1.3rem; --duration: 23s; --delay: -14s; --sway: 40px;">❀</span>
+    </div>
+
+    <header class="site-header">
+        <div class="monogram" aria-label="Gabriel e Letícia">G+L</div>
+        <p class="header-note">Uma história escrita com carinho</p>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="titulo-principal">
+            <div class="hero-content">
+                <span class="flower-corner flower-corner--left" aria-hidden="true">🌹</span>
+                <span class="flower-corner flower-corner--right" aria-hidden="true">🌸</span>
+                <p class="eyebrow">Uma pergunta guardada no coração</p>
+                <h1 id="titulo-principal">Para você,<span>Letícia</span></h1>
+                <span class="heart-seal" aria-hidden="true">♥</span>
+                <p class="hero-intro">Preparei cada detalhe com todo o meu carinho. Tem uma carta esperando por você e uma pergunta que vem do fundo do meu coração.</p>
+                <div class="scroll-cue" aria-hidden="true">
+                    <span>Uma carta para você</span>
+                    <span>⌄</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="letter-section reveal" aria-labelledby="titulo-carta">
+            <article class="letter-paper">
+                <h2 class="letter-heading" id="titulo-carta">Meu sonho de amor</h2>
+                <div class="love-letter">
+                    <p>Desde que nossos caminhos se cruzaram,<br>
+                        você foi deixando meus dias mais felizes.<br>
+                        E, entre conversas, sorrisos e olhares,<br>
+                        meu coração descobriu o que antes não sabia explicar.</p>
+                    <p>Eu não sei dizer em que momento aconteceu,<br>
+                        se foi no brilho dos seus olhos<br>
+                        ou no seu sorriso de pérolas,<br>
+                        mas, quando percebi,<br>
+                        meu mundo já tinha um pouquinho mais de você.</p>
+                    <p>E hoje, entre tantas pessoas nesse mundo,<br>
+                        tantos sorrisos por aí,<br>
+                        tantos olhares que eu poderia encontrar,<br>
+                        é o seu que eu procuro,<br>
+                        é o seu abraço que eu quero,<br>
+                        é ao seu lado que eu quero estar.</p>
+                    <p><strong>Eu só quero você.</strong><br>
+                        Não importa o que vão dizer,<br>
+                        não importa o que o mundo lá fora pense,<br>
+                        se depender de mim,<br>
+                        é você que eu vou escolher.</p>
+                    <span class="couple-stamp" aria-hidden="true">G + L</span>
+                    <p>Porque a vida ficou mais colorida com você,<br>
+                        meu mundo para quando você chega,<br>
+                        e o seu sorriso abre as portas do paraíso.<br>
+                        Se existe um lugar onde encontro paz,<br>
+                        tenho certeza de que é onde você está.</p>
+                    <p>Ô, menina, eu nunca vi nada igual!<br>
+                        Até nossas loucuras combinam,<br>
+                        e, de algum jeito que nem sei explicar,<br>
+                        você chegou e fez tudo se encaixar.</p>
+                    <p>Eu viajei no seu olhar,<br>
+                        me perdi no seu sorriso,<br>
+                        me encantei com seus segredos<br>
+                        e descobri que amar<br>
+                        é encontrar beleza até nas pequenas coisas,<br>
+                        é querer ouvir sua voz antes de dormir,<br>
+                        é sorrir sozinho lembrando de você,<br>
+                        é sentir saudade mesmo pouco tempo depois de partir.</p>
+                    <p>Às vezes, fico olhando nossas fotos,<br>
+                        tentando guardar cada instante,<br>
+                        e meu coração parece reconhecer sua voz<br>
+                        mesmo quando o silêncio toma conta do ambiente.</p>
+                    <p>Você chegou mudando os meus planos,<br>
+                        fez minha vida caminhar para a frente,<br>
+                        e o que antes era apenas um sonho distante<br>
+                        agora é um sentimento cada vez mais presente.</p>
+                    <p>Eu estava te esperando,<br>
+                        talvez sem nem saber que era você.<br>
+                        E, quando meu olhar encontrou o seu,<br>
+                        pareceu que o mundo parou por um segundo<br>
+                        só para me fazer entender<br>
+                        que valeu a pena esperar.</p>
+                    <p>Você é como um céu carregado de estrelas,<br>
+                        com a lua refletindo a luz do seu olhar.<br>
+                        E, se eu pudesse escolher qualquer lugar do universo,<br>
+                        escolheria estar com você,<br>
+                        sob esse céu infinito,<br>
+                        com a noite inteira para a gente se amar.</p>
+                    <p>Nem Van Gogh, com todos os seus pincéis,<br>
+                        conseguiria reproduzir sua beleza.<br>
+                        Você parece uma obra que o próprio Deus pintou,<br>
+                        uma joia rara,<br>
+                        um presente que a vida me apresentou.</p>
+                    <p>E eu me pergunto, às vezes,<br>
+                        como Deus pode colocar alguém tão especial<br>
+                        no caminho de uma pessoa como eu?<br>
+                        Talvez Ele saiba de coisas<br>
+                        que eu ainda não consigo compreender,<br>
+                        mas sou grato por cada oração,<br>
+                        por cada encontro<br>
+                        e por cada momento que me aproxima de você.</p>
+                    <p>Não quero prometer um conto de fadas,<br>
+                        nem dizer que nunca teremos dias difíceis.<br>
+                        Quero prometer algo muito mais verdadeiro:<br>
+                        estar disposto a aprender,<br>
+                        a conversar quando algo não estiver bem,<br>
+                        a respeitar seus sentimentos,<br>
+                        a cuidar do que estamos construindo<br>
+                        e a escolher você novamente a cada dia.</p>
+                    <p>Quero ser aquele que te faz sorrir,<br>
+                        que te escuta quando precisar falar,<br>
+                        que respeita seus medos e suas inseguranças<br>
+                        e que te lembra, nos dias difíceis,<br>
+                        o quanto você é especial.</p>
+                    <p>Quero te amar com paciência,<br>
+                        com carinho, respeito e lealdade.<br>
+                        Quero que o nosso amor cresça com o tempo,<br>
+                        sem pressa, sem jogos, sem falsidade,<br>
+                        com Deus à frente dos nossos passos<br>
+                        e a verdade guiando nossa caminhada.</p>
+                    <p>Porque amar você não é querer te prender,<br>
+                        é querer caminhar ao seu lado.<br>
+                        Não é pedir que você seja perfeita,<br>
+                        é admirar quem você é de verdade.</p>
+                    <p>E, se algum dia o mundo pesar,<br>
+                        quero que você encontre em mim<br>
+                        um abraço onde possa descansar,<br>
+                        uma voz que te traga tranquilidade<br>
+                        e alguém que continue aqui,<br>
+                        disposto a te ouvir e a te compreender.</p>
+                    <p>Princesa, eu quero viver os detalhes:<br>
+                        os encontros, as conversas sem hora para acabar,<br>
+                        as risadas por motivos bobos,<br>
+                        as mãos dadas enquanto caminhamos<br>
+                        e os beijos que fazem o tempo parar.</p>
+                    <p>Quero conhecer cada versão sua,<br>
+                        celebrar suas conquistas,<br>
+                        apoiar seus sonhos<br>
+                        e estar presente nas pequenas coisas<br>
+                        que, no fim das contas,<br>
+                        são as que tornam a vida tão bonita.</p>
+                    <p>E, quando a saudade apertar,<br>
+                        quero diminuir a distância com um abraço.<br>
+                        Quando você sorrir, quero sorrir também.<br>
+                        E, quando olhar para o futuro,<br>
+                        quero poder dizer que tive a sorte<br>
+                        de encontrar você no meu caminho.</p>
+                    <p>Talvez seja cedo para falar de eternidade,<br>
+                        mas não é cedo para ser sincero.<br>
+                        Não sei tudo o que o amanhã nos reserva,<br>
+                        porém sei o que sinto agora<br>
+                        e sei o que desejo construir com você.</p>
+                    <p>Eu não quero apenas fazer parte<br>
+                        de uma página bonita da sua história.<br>
+                        Quero escrever, junto com você,<br>
+                        capítulos que valham a pena recordar.</p>
+                    <p>Porque, entre tantas possibilidades,<br>
+                        meu coração encontrou sua direção.<br>
+                        E, se me perguntarem qual é meu sonho de amor,<br>
+                        eu não preciso procurar palavras difíceis:<br>
+                        <strong>meu sonho tem seu sorriso,<br>
+                        seu olhar e seu nome.</strong></p>
+                    <p>É você, a dona dos meus sonhos,<br>
+                        a menina que conquistou meu coração,<br>
+                        a pessoa que transformou conversas simples<br>
+                        em lembranças cheias de emoção.</p>
+                    <p>E agora, olhando para tudo o que vivemos,<br>
+                        sinto que chegou a hora de abrir meu coração<br>
+                        e te contar o que venho guardando aqui dentro.</p>
+                    <p>Não quero mais deixar apenas nas entrelinhas<br>
+                        aquilo que meus olhos tentam dizer.<br>
+                        Quero que você saiba, com todas as letras,<br>
+                        que estou apaixonado por você.</p>
+                    <p><strong>Eu amo você.</strong><br>
+                        Amo seu sorriso, seu jeito, sua essência,<br>
+                        amo a paz que sinto quando estou com você.<br>
+                        E, se depender de mim,<br>
+                        quero continuar descobrindo, dia após dia,<br>
+                        novos motivos para te amar.</p>
+                    <p>Então, minha princesa,<br>
+                        deixa eu te fazer uma pergunta<br>
+                        que carrego no coração<br>
+                        e que pode transformar nossa história<br>
+                        em algo ainda mais bonito.</p>
+                    <p>Quero segurar sua mão,<br>
+                        olhar nos seus lindos olhos<br>
+                        e, diante de tudo o que sinto,<br>
+                        te perguntar com todo o carinho do mundo:</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="surpresa-aceite" class="acceptance-surprise contract-preview reveal" aria-label="Contrato de compromisso" hidden>
+            <h2 id="titulo-surpresa" hidden>Então está combinado! ❤️</h2>
+            <svg class="contract-animation" viewBox="0 0 420 230" role="img" aria-labelledby="titulo-contrato descricao-contrato">
+                <title id="titulo-contrato">Contrato de namoro assinado</title>
+                <desc id="descricao-contrato">Uma caneta escreve a palavra Aceito suavemente no contrato.</desc>
+                <rect class="contract-paper" x="30" y="12" width="360" height="205" rx="14"></rect>
+                <text class="contract-heading" x="210" y="48" text-anchor="middle">Nosso combinado</text>
+                <text class="contract-copy" x="210" y="82" text-anchor="middle">Prometemos cuidar com carinho desta história,</text>
+                <text class="contract-copy" x="210" y="101" text-anchor="middle">compartilhar sorrisos e viver momentos especiais.</text>
+                <text class="contract-copy" x="210" y="120" text-anchor="middle">Assinado com amor:</text>
+                <line class="contract-line" x1="58" y1="177" x2="320" y2="177"></line>
+                <defs>
+                    <clipPath id="assinatura-revelada" clipPathUnits="userSpaceOnUse">
+                        <rect class="contract-ink-reveal" x="142" y="132" width="0" height="55"></rect>
+                    </clipPath>
+                </defs>
+                <path id="trilho-caneta" d="M 145 165 C 158 154, 173 177, 190 166 S 225 156, 268 165" fill="none" stroke="none" aria-hidden="true"></path>
+                <text class="contract-signature-text" x="146" y="174" textLength="122" lengthAdjust="spacingAndGlyphs" clip-path="url(#assinatura-revelada)">Aceito</text>
+                <g id="caneta-contrato" class="contract-pen" transform="translate(145 165)" aria-hidden="true">
+                    <g transform="scale(0.62)">
+                        <path d="M0 0 L8 -8 L64 -64 L56 -72 Z" fill="#9c4967"></path>
+                        <path d="M0 0 L8 -8 L16 0 Z" fill="#633b4d"></path>
+                        <path d="M2 -2 L7 -7 L59 -59 L54 -64 Z" fill="#f9dce5"></path>
+                        <path d="M56 -72 L64 -64 L54 -54 L46 -62 Z" fill="#d983a0"></path>
+                    </g>
+                </g>
+            </svg>
+            <p class="contract-note" hidden>Assinado com carinho e um coração bem feliz.</p>
+            <p id="aviso-musica-contrato" class="music-status" role="status" aria-live="polite" hidden></p>
+            <audio id="audio-contrato" class="acceptance-music" controls preload="none" aria-label="Contrato, de Jorge e Mateus" hidden>
+                <source src="Musicas%20dedicada%20a%20leticia%20no%20site/contrato-Jorge%20e%20Mateus/Jorge%20%26%20Mateus%20-%20Contrato%20%28Lyric%20V%C3%ADdeo%20Oficial%29.mp3" type="audio/mpeg">
+            </audio>
+            <section id="letra-contrato" class="contract-lyrics" aria-labelledby="titulo-clausulas" hidden>
+                <h3 id="titulo-clausulas">Cláusulas do nosso contrato</h3>
+                <ol>
+                    <li>Todo dia começa melhor com um bom-dia seu e termina mais feliz com o nosso boa-noite.</li>
+                    <li>A gente respeita o nosso tempo, continua se conhecendo com carinho e constrói essa história sem pressa.</li>
+                    <li>Nunca esqueceremos que tudo começou na formatura da mãe dele, ganhou um novo capítulo em 26 de agosto e virou cantada por causa do seu sorriso.</li>
+                    <li>Cada conversa por telefone vale como um encontro, mesmo quando a saudade aperta.</li>
+                    <li>O dia 10 de outubro fica reservado para celebrar nossa primeira saída e a sorte de estar ao lado de uma pessoa 10/10.</li>
+                    <li>Ele será sempre seu fã número 1: apoiando tudo o que a famosa da conta privada viver, gravar, editar e postar.</li>
+                    <li>Nos dias bons e nos dias difíceis, você pode contar com ele para cuidar de você, fazer você sorrir e estar ao seu lado.</li>
+                    <li>Este contrato se renova a cada conversa, cada beijo e cada novo momento da nossa história.</li>
+                </ol>
+            </section>
+            <button id="voltar-inicio" class="home-button" type="button" hidden>Voltar ao início</button>
+        </section>
+
+        <section class="question-card reveal" aria-label="Uma surpresa para você">
+            <p class="eyebrow">Com todo o meu amor</p>
+            <p class="question-name">Letícia Oliveira Pugliese</p>
+            <h2 class="question-title" id="pergunta-namoro">Aceita namorar comigo?</h2>
+            <button id="resposta-sim" class="question-button" type="button">Tenho uma resposta para você <span aria-hidden="true">♥</span></button>
+            <p class="question-hint">Tenho mais uma perguntinha para você...</p>
+            <p id="mensagem-resposta" class="response-message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Feito com amor, especialmente para você.
+        <span>GABRIEL + LETÍCIA</span>
+        <nav class="story-links" aria-label="Outras lembranças do site">
+            <a href="Site%20principal/nossas-coisas/Fotos.html">Nossas fotos</a>
+            <a href="Site%20principal/nossas-coisas/paises-para-viajar.html#destinos">Nosso mapa de viagens</a>
+            <a href="Site%20principal/nossas-coisas/nossas-memorias.html#linha-do-tempo">Nossas memórias</a>
+        </nav>
+    </footer>
+
+    <div id="letter-overlay" class="letter-overlay" hidden>
+        <section class="letter-dialog" role="dialog" aria-modal="true" aria-labelledby="titulo-surpresa-carta">
+            <button id="fechar-carta" class="close-button" type="button" aria-label="Fechar carta">×</button>
+            <p id="titulo-surpresa-carta" class="letter-kicker">Uma surpresa feita para você</p>
+            <div id="flying-envelope" class="envelope" aria-hidden="true">
+                <div class="envelope-paper"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <span class="envelope-seal">G + L</span>
+            </div>
+            <div id="letter-actions">
+                <button id="open-letter" class="letter-button" type="button">Abrir minha carta 💌</button>
+            </div>
+            <article id="opened-letter" class="opened-letter" aria-labelledby="letter-dialog-title" hidden>
+                <p class="letter-kicker">Com todo o meu carinho</p>
+                <h2 id="letter-dialog-title">Minha namorada</h2>
+                <p>Quero que seja o começo de uma história<br>
+                    escrita com amor, respeito e cumplicidade,<br>
+                    abençoada por Deus,<br>
+                    fortalecida pela confiança<br>
+                    e construída pela vontade de nós dois.</p>
+                <p>E, se você disser sim,<br>
+                    não vou te prometer que serei perfeito.<br>
+                    Vou te prometer que serei sincero,<br>
+                    que vou aprender com meus erros,<br>
+                    que vou cuidar do nosso amor<br>
+                    e que, a cada novo amanhecer,<br>
+                    vou ter a alegria de poder dizer:</p>
+                <p><em>Entre tantas pessoas neste mundo,<br>
+                    foi você quem meu coração escolheu.<br>
+                    E, se Deus permitir que caminhemos juntos,<br>
+                    quero fazer do nosso amor<br>
+                    o mais lindo capítulo<br>
+                    de tudo aquilo que ainda vamos viver.</em></p>
+                <p>Eu e você, princesa.<br>
+                    Nossa história está apenas começando. ❤️</p>
+                <p class="opened-letter-question">
+                    <strong>
+                        <span>Letícia Oliveira Pugliese</span>
+                        <span>Aceita namorar comigo?</span>
+                    </strong>
+                </p>
+                <button id="resposta-sim-carta" class="letter-button" type="button">Sim, aceito! ♥</button>
+            </article>
+        </section>
+    </div>
+
+    <script>
+        const respostaPrincipal = document.querySelector("#resposta-sim");
+        const respostaCarta = document.querySelector("#resposta-sim-carta");
+        const mensagemResposta = document.querySelector("#mensagem-resposta");
+        const surpresaAceite = document.querySelector("#surpresa-aceite");
+        const perguntaPrincipal = document.querySelector(".question-card");
+        const cartaOverlay = document.querySelector("#letter-overlay");
+        const envelope = document.querySelector("#flying-envelope");
+        const acoesCarta = document.querySelector("#letter-actions");
+        const botaoAbrirCarta = document.querySelector("#open-letter");
+        const botaoFecharCarta = document.querySelector("#fechar-carta");
+        const cartaAberta = document.querySelector("#opened-letter");
+        const botaoVoltarInicio = document.querySelector("#voltar-inicio");
+        const audioContrato = document.querySelector("#audio-contrato");
+        const avisoMusicaContrato = document.querySelector("#aviso-musica-contrato");
+        const letraContrato = document.querySelector("#letra-contrato");
+        const revelacaoAssinatura = document.querySelector(".contract-ink-reveal");
+        const trilhoCaneta = document.querySelector("#trilho-caneta");
+        const canetaContrato = document.querySelector("#caneta-contrato");
+        const duracaoAssinatura = 1850;
+        const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let overflowAnterior = "";
+        let contratoIniciado = false;
+
+        const mostrarCarta = () => {
+            mensagemResposta.textContent = "Preparei uma carta especial para você.";
+            respostaPrincipal.disabled = true;
+            respostaPrincipal.classList.add("is-opening");
+            window.setTimeout(() => {
+                respostaPrincipal.disabled = false;
+                respostaPrincipal.classList.remove("is-opening");
+                overflowAnterior = document.body.style.overflow;
+                document.body.style.overflow = "hidden";
+                cartaOverlay.hidden = false;
+                botaoAbrirCarta.focus({ preventScroll: true });
+            }, movimentoReduzido.matches ? 0 : 460);
+        };
+
+        const fecharCarta = () => {
+            cartaOverlay.hidden = true;
+            document.body.style.overflow = overflowAnterior;
+            respostaPrincipal.focus({ preventScroll: true });
+        };
+
+        const criarCelebracao = () => {
+            if (movimentoReduzido.matches) return Promise.resolve();
+            const celebracao = document.createElement("div");
+            celebracao.className = "celebration";
+            celebracao.setAttribute("aria-hidden", "true");
+            const cores = ["#c64f70", "#e7af72", "#e88b9f", "#9d4964"];
+            const simbolos = ["♥", "✿", "✦"];
+            for (let indice = 0; indice < 44; indice += 1) {
+                const parte = document.createElement("span");
+                parte.className = "celebration-piece";
+                parte.textContent = simbolos[indice % simbolos.length];
+                parte.style.setProperty("--piece-color", cores[indice % cores.length]);
+                parte.style.setProperty("--piece-size", `${.65 + Math.random() * .8}rem`);
+                parte.style.setProperty("--piece-x", `${Math.round((Math.random() - .5) * 90)}vw`);
+                parte.style.setProperty("--piece-y", `${Math.round(20 + Math.random() * 75)}vh`);
+                parte.style.setProperty("--piece-rotation", `${Math.round(Math.random() * 700 - 350)}deg`);
+                parte.style.setProperty("--piece-duration", `${(2.2 + Math.random() * 1.1).toFixed(2)}s`);
+                celebracao.append(parte);
+            }
+            document.body.append(celebracao);
+            return new Promise((resolver) => {
+                window.setTimeout(() => {
+                    celebracao.remove();
+                    resolver();
+                }, 3600);
+            });
+        };
+
+        const ocultarPergunta = () => {
+            if (movimentoReduzido.matches) {
+                perguntaPrincipal.hidden = true;
+                return Promise.resolve();
+            }
+            perguntaPrincipal.classList.add("is-dismissing");
+            return new Promise((resolver) => {
+                window.setTimeout(() => {
+                    perguntaPrincipal.hidden = true;
+                    resolver();
+                }, 450);
+            });
+        };
+
+        const animarAssinatura = () => new Promise((resolver) => {
+            const larguraAssinatura = 126;
+            if (movimentoReduzido.matches) {
+                revelacaoAssinatura.setAttribute("width", String(larguraAssinatura));
+                canetaContrato.style.opacity = "0";
+                resolver();
+                return;
+            }
+
+            revelacaoAssinatura.setAttribute("width", "0");
+            canetaContrato.style.opacity = "1";
+            const comprimentoTrilho = trilhoCaneta.getTotalLength();
+            const inicio = performance.now();
+
+            const desenhar = (agora) => {
+                const progresso = Math.min((agora - inicio) / duracaoAssinatura, 1);
+                const progressoSuave = progresso * progresso * (3 - 2 * progresso);
+                const largura = larguraAssinatura * progressoSuave;
+                const distanciaTrilho = comprimentoTrilho * progressoSuave;
+                const ponto = trilhoCaneta.getPointAtLength(distanciaTrilho);
+                const pontoSeguinte = trilhoCaneta.getPointAtLength(
+                    Math.min(comprimentoTrilho, distanciaTrilho + 1)
+                );
+                const inclinacao = Math.atan2(
+                    pontoSeguinte.y - ponto.y,
+                    pontoSeguinte.x - ponto.x
+                ) * 180 / Math.PI - 90;
+
+                revelacaoAssinatura.setAttribute("width", String(largura));
+                canetaContrato.setAttribute(
+                    "transform",
+                    `translate(${ponto.x.toFixed(2)} ${ponto.y.toFixed(2)}) rotate(${inclinacao.toFixed(2)})`
+                );
+                canetaContrato.style.opacity = progresso > .94
+                    ? String(Math.max(0, (1 - progresso) / .06))
+                    : "1";
+
+                if (progresso < 1) {
+                    window.requestAnimationFrame(desenhar);
+                    return;
+                }
+
+                revelacaoAssinatura.setAttribute("width", String(larguraAssinatura));
+                canetaContrato.style.opacity = "0";
+                resolver();
+            };
+
+            window.requestAnimationFrame(desenhar);
+        });
+
+        const tocarContrato = async () => {
+            if (contratoIniciado) return;
+            contratoIniciado = true;
+            letraContrato.hidden = false;
+            audioContrato.hidden = false;
+            avisoMusicaContrato.textContent = "Iniciando Contrato, de Jorge e Mateus...";
+            avisoMusicaContrato.hidden = false;
+            const avisoSeDemorar = window.setTimeout(() => {
+                if (audioContrato.readyState === HTMLMediaElement.HAVE_NOTHING) {
+                    avisoMusicaContrato.textContent = "Se a música não começar, toque em reproduzir no player.";
+                }
+            }, 5000);
+            const definirTrecho = () => {
+                if (audioContrato.readyState >= HTMLMediaElement.HAVE_METADATA) {
+                    audioContrato.currentTime = 57;
+                    return;
+                }
+                audioContrato.addEventListener("loadedmetadata", () => {
+                    audioContrato.currentTime = 57;
+                }, { once: true });
+            };
+
+            try {
+                definirTrecho();
+                await audioContrato.play();
+                avisoMusicaContrato.textContent = "Tocando: Contrato — Jorge e Mateus.";
+            } catch (erro) {
+                if (erro.name === "NotAllowedError") {
+                    avisoMusicaContrato.textContent = "Toque em reproduzir para ouvir Contrato, de Jorge e Mateus.";
+                    return;
+                }
+                console.error("Não foi possível reproduzir a música do contrato.", erro);
+                avisoMusicaContrato.textContent = "Não foi possível iniciar a música. Use o botão de reprodução para tentar novamente.";
+            } finally {
+                window.clearTimeout(avisoSeDemorar);
+            }
+        };
+
+        const concluirPedido = () => {
+            mensagemResposta.textContent = "Você acabou de deixar meu coração ainda mais feliz. Eu te amo! ♥";
+            cartaOverlay.hidden = true;
+            document.body.style.overflow = overflowAnterior;
+            surpresaAceite.hidden = false;
+            document.querySelector("#titulo-surpresa").hidden = false;
+            surpresaAceite.querySelector(".contract-note").hidden = false;
+            surpresaAceite.classList.add("is-visible");
+            window.dispatchEvent(new Event("proposal:accepted"));
+            const celebracaoConcluida = criarCelebracao();
+            surpresaAceite.scrollIntoView({ behavior: movimentoReduzido.matches ? "auto" : "smooth", block: "center" });
+            const assinaturaConcluida = animarAssinatura();
+            assinaturaConcluida.then(() => {
+                tocarContrato();
+                botaoVoltarInicio.hidden = false;
+                botaoVoltarInicio.focus({ preventScroll: true });
+            });
+            Promise.all([assinaturaConcluida, celebracaoConcluida]).then(ocultarPergunta);
+        };
+
+        audioContrato.addEventListener("error", () => {
+            console.error("Não foi possível carregar a música do contrato.", audioContrato.error);
+            avisoMusicaContrato.textContent = "Não foi possível carregar a música. Use o botão de reprodução para tentar novamente.";
+            avisoMusicaContrato.hidden = false;
+        });
+
+        respostaPrincipal.addEventListener("click", mostrarCarta);
+        botaoFecharCarta.addEventListener("click", fecharCarta);
+        botaoAbrirCarta.addEventListener("click", () => {
+            envelope.classList.add("is-opening");
+            acoesCarta.hidden = true;
+            window.setTimeout(() => {
+                envelope.hidden = true;
+                cartaAberta.hidden = false;
+                respostaCarta.focus({ preventScroll: true });
+            }, movimentoReduzido.matches ? 0 : 780);
+        }, { once: true });
+        respostaCarta.addEventListener("click", concluirPedido, { once: true });
+        cartaOverlay.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") fecharCarta();
+            if (evento.key !== "Tab") return;
+            const botoes = [...cartaOverlay.querySelectorAll("button")]
+                .filter((botao) => !botao.closest("[hidden]"));
+            const primeiro = botoes[0];
+            const ultimo = botoes.at(-1);
+            if (evento.shiftKey && document.activeElement === primeiro) {
+                evento.preventDefault();
+                ultimo.focus();
+            } else if (!evento.shiftKey && document.activeElement === ultimo) {
+                evento.preventDefault();
+                primeiro.focus();
+            }
+        });
+
+        botaoVoltarInicio.addEventListener("click", () => {
+            if (!movimentoReduzido.matches) {
+                document.body.animate(
+                    [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.98)" }],
+                    { duration: 450, easing: "ease-in", fill: "forwards" }
+                );
+            }
+            window.setTimeout(() => {
+                window.location.assign(new URL("index.html", window.location.href).href);
+            }, movimentoReduzido.matches ? 0 : 450);
+        });
+
+        const elementosRevelacao = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !movimentoReduzido.matches) {
+            const observador = new IntersectionObserver((entradas, instancia) => {
+                entradas.forEach((entrada) => {
+                    if (!entrada.isIntersecting) return;
+                    entrada.target.classList.add("is-visible");
+                    instancia.unobserve(entrada.target);
+                });
+            }, { threshold: .12 });
+            elementosRevelacao.forEach((elemento) => observador.observe(elemento));
+        } else {
+            elementosRevelacao.forEach((elemento) => {
+                elemento.classList.add("is-visible");
+            });
+        }
+    </script>
+</body>
+</html>
